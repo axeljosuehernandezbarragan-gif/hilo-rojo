@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilo Rojo se mudó</title><meta name="robots" content="noindex">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#160F24;color:#F6E7DC;font:1.05rem/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#F4A9A0}</style>
+</head><body><p>Hilo Rojo ahora vive en <a id="ir" href="https://hilo-rojo.github.io/">hilo-rojo.github.io</a></p>
+<script>
+(function () {
+  var ruta = location.pathname.replace(/^\/hilo-rojo\/?/, '');
+  var juego = ruta === '' || ruta === 'index.html';
+  var destino = 'https://hilo-rojo.github.io/' + ruta + location.search, datos = {}, hay = false;
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf('hilorojo:') === 0) { datos[k] = localStorage.getItem(k); hay = true; } } } catch (e) {}
+  if (juego && hay) {
+    var b = new TextEncoder().encode(JSON.stringify(datos)), t = '';
+    for (var j = 0; j < b.length; j++) t += String.fromCharCode(b[j]);
+    destino += '#traer=' + btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  document.getElementById('ir').href = destino;
+  var ir = function () { location.replace(destino); };
+  if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function (r) { r.forEach(function (x) { x.unregister(); }); }).then(ir, ir); else ir();
+})();
+</script></body></html>

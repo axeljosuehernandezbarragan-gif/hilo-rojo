@@ -1,102 +1,21 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#160F24">
-  <title>Hilo Rojo</title>
-  <meta name="description" content="Juego narrativo sobre seguridad y ciudadanía digital: una semana en la vida de Yare antes de la Feria del Bordado.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232A1F3D'/%3E%3Cpath d='M4 16c4-8 8 4 12-4s4 2 4 2' fill='none' stroke='%23E0303F' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icono-180.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Hilo Rojo">
-  <link rel="stylesheet" href="css/juego.css?v=65">
-  <script>/* ajustes de lectura antes de pintar (ver app.js) */ try { const l = JSON.parse(localStorage.getItem('hilorojo:lectura')) || {}; const h = document.documentElement; if (l.letra && l.letra !== 'normal') h.dataset.letra = l.letra; if (l.contraste) h.setAttribute('data-contraste', ''); if (l.sencilla) h.setAttribute('data-sencilla', ''); } catch (e) {}</script>
-</head>
-<body>
-  <div id="juego">
-    <div id="escenario" aria-hidden="true"></div>
-
-    <div id="hud">
-      <span id="etiqueta"></span>
-      <div class="hud-btns">
-        <button id="rapido" type="button" aria-pressed="false" title="Texto rápido: muestra cada texto completo de inmediato" aria-label="Texto rápido"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l7 6-7 6z"/><path d="M12 6l7 6-7 6z"/></svg></button>
-        <button id="menu" type="button" title="Menú" aria-label="Menú" aria-controls="menu-juego"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
-      </div>
-    </div>
-
-    <div id="avisos" aria-live="polite"></div>
-
-    <div id="caja" class="caja" aria-live="polite">
-      <div class="reloj"><i></i></div>
-      <span class="nombre"></span>
-      <div class="texto"></div>
-      <div class="opciones"></div>
-    </div>
-
-    <div id="tel" class="tel"></div>
-
-    <div id="menu-juego" class="menu-juego" hidden>
-      <div class="menu-caja" role="dialog" aria-label="Menú">
-        <p class="sup solo-juego">Pausa</p>
-        <p class="sup solo-portada">Ajustes</p>
-        <button class="boton solo-juego" data-m="seguir">Seguir jugando</button>
-        <button class="boton vacio solo-juego" data-m="portada">Volver a la portada <small>(se guarda tu avance)</small></button>
-        <button class="boton vacio solo-juego" data-m="reiniciar">Empezar de nuevo <small>(borra tu avance)</small></button>
-        <button class="boton vacio solo-juego" data-m="libreta">Tu libreta <small>(palabras, finales, caminos y tus notas)</small></button>
-        <button class="boton vacio menu-ayuda" data-m="ayuda">Necesito ayuda <small>(números y a quién acudir)</small></button>
-        <button class="boton vacio" data-m="instalar">Instalar como app <small>(se juega sin internet)</small></button>
-        <a class="boton vacio solo-juego" href="propuesta.html">Leer la propuesta</a>
-        <div class="ajustes-sonido">
-          <p class="sup">Sonido</p>
-          <label><input type="checkbox" data-s="musica"> Música</label>
-          <label><input type="checkbox" data-s="efectos"> Ambiente y efectos</label>
-          <label><input type="checkbox" data-s="actuadas"> Voces de los personajes</label>
-          <label><input type="checkbox" data-s="voces"> Teclado y lápiz al escribir</label>
-          <label class="vol">Volumen <input type="range" min="0" max="1" step="0.05" data-s="volumen"></label>
-        </div>
-        <button class="boton solo-portada" data-m="seguir">Volver</button>
-      </div>
-    </div>
-    <div id="panel" class="panel"></div>
-  </div>
-
-  <noscript><p style="color:#fff;padding:24px">Este juego necesita JavaScript.</p></noscript>
-  <script src="js/iconos.js?v=65"></script>
-  <script src="js/personajes.js?v=65"></script>
-  <script src="js/escenarios.js?v=65"></script>
-  <script src="js/voces.js?v=65"></script>
-  <script src="voces/lista.js?v=65"></script>
-  <script src="js/sonido.js?v=65"></script>
-  <script src="js/entrada.js?v=65"></script>
-  <script src="js/motor.js?v=65"></script>
-  <script src="js/cine.js?v=65"></script>
-  <script src="js/ciber.js?v=65"></script>
-  <script src="js/caminar.js?v=65"></script>
-  <script src="js/minijuegos.js?v=65"></script>
-  <script src="js/patron.js?v=65"></script>
-  <script src="js/libreta.js?v=65"></script>
-  <script src="js/notas.js?v=65"></script>
-  <script src="js/habla.js?v=65"></script>
-  <script src="js/pared.js?v=65"></script>
-  <script src="js/app.js?v=65"></script>
-  <script src="js/capitulo1.js?v=65"></script>
-  <script src="js/capitulo2.js?v=65"></script>
-  <script src="js/capitulo3.js?v=65"></script>
-  <script src="js/capitulo4.js?v=65"></script>
-  <script src="js/capitulo5.js?v=65"></script>
-  <script src="js/historia.js?v=65"></script>
-  <script src="js/qr.js?v=65"></script>
-  <script src="js/extras.js?v=65"></script>
-  <script src="js/extra_mari.js?v=65"></script>
-  <script src="js/extra_dulce.js?v=65"></script>
-  <script src="js/extra_tono.js?v=65"></script>
-  <script src="js/extra_iker.js?v=65"></script>
-  <script src="js/extra_chela.js?v=65"></script>
-  <script src="js/extra_otro.js?v=65"></script>
-  <script>Motor.iniciar(EXTRAS[new URLSearchParams(location.search).get('extra')] || HISTORIA); /* ?extra=… abre una historia extra (códigos QR) */</script>
-</body>
-</html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilo Rojo se mudó</title><meta name="robots" content="noindex">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#160F24;color:#F6E7DC;font:1.05rem/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#F4A9A0}</style>
+</head><body><p>Hilo Rojo ahora vive en <a id="ir" href="https://hilo-rojo.github.io/">hilo-rojo.github.io</a></p>
+<script>
+(function () {
+  var ruta = location.pathname.replace(/^\/hilo-rojo\/?/, '');
+  var juego = ruta === '' || ruta === 'index.html';
+  var destino = 'https://hilo-rojo.github.io/' + ruta + location.search, datos = {}, hay = false;
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf('hilorojo:') === 0) { datos[k] = localStorage.getItem(k); hay = true; } } } catch (e) {}
+  if (juego && hay) {
+    var b = new TextEncoder().encode(JSON.stringify(datos)), t = '';
+    for (var j = 0; j < b.length; j++) t += String.fromCharCode(b[j]);
+    destino += '#traer=' + btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  document.getElementById('ir').href = destino;
+  var ir = function () { location.replace(destino); };
+  if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function (r) { r.forEach(function (x) { x.unregister(); }); }).then(ir, ir); else ir();
+})();
+</script></body></html>
